@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rameshwar Chate | Full Stack Developer (React.js &amp; Node.js)</title>
+    <meta
+      name="description"
+      content="Portfolio of Rameshwar Chate, a Full Stack Developer with 1.6+ years of experience building scalable web and mobile applications using React.js, React Native, Node.js, and modern databases."
+    />
+    <meta
+      name="keywords"
+      content="Rameshwar Chate, Full Stack Developer, React.js Developer, React Native Developer, Node.js, Portfolio, Maharashtra, India"
+    />
+    <meta name="author" content="Rameshwar Chate" />
+    <meta name="theme-color" content="#4f46e5" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rameshwar Chate | Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="I build scalable web and mobile products, from idea to deployment. Explore my projects, skills, and experience."
+    />
+    <meta property="og:image" content="/profile.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rameshwar Chate | Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="I build scalable web and mobile products, from idea to deployment."
+    />
+    <meta name="twitter:image" content="/profile.jpg" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-zinc-900 antialiased selection:bg-accent-500/20 selection:text-accent-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-accent-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

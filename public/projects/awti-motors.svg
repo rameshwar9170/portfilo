@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#09090b"/>
+  <circle cx="620" cy="120" r="180" fill="#6366f1" fill-opacity="0.15"/>
+  <rect x="96" y="76" width="608" height="328" rx="16" fill="#18181b" stroke="#27272a" stroke-width="2"/>
+  <text x="132" y="122" fill="#f4f4f5" font-family="Inter, sans-serif" font-size="16" font-weight="600">Awti Motors Management System</text>
+  <rect x="132" y="150" width="168" height="96" rx="10" fill="#27272a"/>
+  <rect x="316" y="150" width="168" height="96" rx="10" fill="#27272a"/>
+  <rect x="500" y="150" width="168" height="96" rx="10" fill="#4f46e5" fill-opacity="0.25" stroke="#6366f1" stroke-opacity="0.5"/>
+  <rect x="132" y="268" width="536" height="104" rx="10" fill="#27272a"/>
+</svg>

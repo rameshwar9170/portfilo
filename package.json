@@ -1,0 +1,25 @@
+{
+  "name": "rameshwar-chate-portfolio",
+  "version": "1.0.0",
+  "description": "Personal developer portfolio of Rameshwar Chate - Full Stack Developer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.17",
+    "vite": "^8.4.2"
+  }
+}
