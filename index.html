@@ -1,53 +1,73 @@
 <!doctype html>
 <html lang="en" class="dark scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rameshwar Chate | Full Stack Developer (React.js &amp; Node.js)</title>
-    <meta
-      name="description"
-      content="Portfolio of Rameshwar Chate, a Full Stack Developer with 1.6+ years of experience building scalable web and mobile applications using React.js, React Native, Node.js, and modern databases."
-    />
-    <meta
-      name="keywords"
-      content="Rameshwar Chate, Full Stack Developer, React.js Developer, React Native Developer, Node.js, Portfolio, Maharashtra, India"
-    />
-    <meta name="author" content="Rameshwar Chate" />
-    <meta name="theme-color" content="#07090E" />
 
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rameshwar Chate | Full Stack Developer" />
-    <meta
-      property="og:description"
-      content="I build scalable web and mobile products, from idea to deployment. Explore my projects, skills, and experience."
-    />
-    <meta property="og:image" content="/profile.jpg" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rameshwar Chate | Freelance Full Stack Developer | React &amp; Node.js</title>
+  <meta name="description"
+    content="Rameshwar Chate is a freelance Full Stack Developer specializing in React.js, Next.js, Node.js, React Native, custom business software, websites, and mobile applications." />
+  <meta name="keywords"
+    content="Rameshwar Chate, Freelance Full Stack Developer, React.js Developer, Next.js, React Native Developer, Node.js, Custom Business Software, Portfolio, Maharashtra, India" />
+  <meta name="author" content="Rameshwar Chate" />
+  <meta name="theme-color" content="#07090E" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rameshwar Chate | Full Stack Developer" />
-    <meta
-      name="twitter:description"
-      content="I build scalable web and mobile products, from idea to deployment."
-    />
-    <meta name="twitter:image" content="/profile.jpg" />
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rameshwar Chate | Freelance Full Stack Developer | React &amp; Node.js" />
+  <meta property="og:description"
+    content="Rameshwar Chate is a freelance Full Stack Developer specializing in React.js, Next.js, Node.js, React Native, custom business software, websites, and mobile applications." />
+  <meta property="og:image" content="/profile.jpg" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rameshwar Chate | Freelance Full Stack Developer" />
+  <meta name="twitter:description"
+    content="Freelance Full Stack Developer building websites, mobile apps, custom dashboards, and scalable software solutions." />
+  <meta name="twitter:image" content="/profile.jpg" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rameshwar Chate | Full Stack Developer" />
-    <meta name="twitter:description" content="I build scalable web and mobile products, from idea to deployment." />
-    <meta name="twitter:image" content="/profile.jpg" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rameshwar Chate | Full Stack Developer" />
+  <meta name="twitter:description" content="I build scalable web and mobile products, from idea to deployment." />
+  <meta name="twitter:image" content="/profile.jpg" />
 
-    <!-- Google Fonts: Geist (Headings) & Inter (Body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet" />
+  <!-- Google Fonts: Geist (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Structured Data (Person & WebSite) -->
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Rameshwar Chate",
+            "jobTitle": "Full Stack Developer",
+            "description": "Freelance Full Stack Developer specializing in React.js, Next.js, Node.js, React Native, and custom business software.",
+            "email": "mailto:rameshwarsc07@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://github.com/rameshwar9170",
+              "https://linkedin.com/in/rameshwarchate"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Rameshwar Chate Portfolio",
+            "description": "Portfolio of Rameshwar Chate, Freelance Full Stack Developer."
+          }
+        ]
+      }
+    </script>
 
     <!-- Dark by default; honor explicit light choice -->
     <script>
@@ -59,11 +79,11 @@
           } else {
             document.documentElement.classList.add('dark');
           }
-        } catch (e) { }
+        } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#FAFAFA] text-zinc-900 antialiased selection:bg-[#F97316]/30 selection:text-white dark:bg-[#07090E] dark:text-[#F4F4F5]">
+  <body class="bg-[#FAFAFA] text-zinc-900 antialiased transition-colors duration-300 selection:bg-[#F97316]/30 selection:text-white dark:bg-[#07090E] dark:text-[#F4F4F5]">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

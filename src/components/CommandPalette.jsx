@@ -49,6 +49,24 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
         },
       },
       {
+        id: 'nav-services',
+        group: 'Navigate',
+        label: 'Go to Services',
+        action: () => {
+          document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+          onClose();
+        },
+      },
+      {
+        id: 'nav-projects',
+        group: 'Navigate',
+        label: 'Go to Projects',
+        action: () => {
+          document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+          onClose();
+        },
+      },
+      {
         id: 'nav-skills',
         group: 'Navigate',
         label: 'Go to Skills',
@@ -67,11 +85,11 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
         },
       },
       {
-        id: 'nav-projects',
+        id: 'nav-process',
         group: 'Navigate',
-        label: 'Go to Projects',
+        label: 'Go to Work Process',
         action: () => {
-          document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('process')?.scrollIntoView({ behavior: 'smooth' });
           onClose();
         },
       },

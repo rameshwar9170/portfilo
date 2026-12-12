@@ -8,15 +8,16 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="border-b border-zinc-200/80 bg-zinc-50/70 py-20 dark:border-white/10 dark:bg-[#07090E] sm:py-24"
+      className="border-b border-zinc-200/80 bg-[#FAFAFA] py-12 dark:border-white/10 dark:bg-[#07090E] sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Education"
           title="Academic &amp; Technical Foundation"
+          className="mb-6 sm:mb-8"
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {education.map((edu, idx) => (
             <motion.article
               key={edu.id}
@@ -25,23 +26,27 @@ export default function Education() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
             >
-              <SpotlightCard className="h-full p-6 sm:p-7">
+              <SpotlightCard className="h-full p-5">
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F97316]/25 bg-[#F97316]/10 text-[#F97316]">
-                    <GraduationCap className="h-5 w-5" aria-hidden="true" />
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#F97316]/25 bg-[#F97316]/10 text-[#F97316]">
+                      <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+                        {edu.degree}
+                      </h3>
+                      <p className="text-xs font-medium text-[#ea580c] dark:text-[#F97316]">
+                        {edu.institution}
+                      </p>
+                    </div>
                   </div>
-                  <span className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-semibold text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
+                  <span className="shrink-0 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-semibold text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
                     {edu.period}
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-lg font-bold text-zinc-900 dark:text-white">
-                  {edu.degree}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-[#F97316]">
-                  {edu.institution}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-3 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-sm">
                   {edu.details}
                 </p>
               </SpotlightCard>

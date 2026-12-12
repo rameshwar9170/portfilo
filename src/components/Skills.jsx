@@ -1,83 +1,183 @@
-import { motion } from 'framer-motion';
-import { Code2, Server, Database, Wrench } from 'lucide-react';
+import { useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import {
+  Code2,
+  Server,
+  Database,
+  Smartphone,
+  Layers,
+  Wrench,
+  Pause,
+  Play,
+} from 'lucide-react';
+import SectionHeading from './SectionHeading';
 import SpotlightCard from './SpotlightCard';
+import { StaggerContainer, StaggerItem } from './Motion';
+import {
+  ReactLogo,
+  NextJsLogo,
+  TypeScriptLogo,
+  NodeJsLogo,
+  TailwindLogo,
+  MongoDbLogo,
+  PostgresLogo,
+  FirebaseLogo,
+  ElectronLogo,
+  GitLogo,
+} from './TechIcons';
+import { GitHubIcon } from './SocialIcons';
 import { skillGroups } from '../data/portfolio';
 
 const CATEGORY_ICONS = {
   Frontend: Code2,
   Backend: Server,
   Database: Database,
-  'Tools & Workflow': Wrench,
+  'Mobile & Desktop': Smartphone,
+  'State Management': Layers,
+  'Tools & Deployment': Wrench,
 };
 
+const SKILL_ICON_MAP = {
+  'React.js': ReactLogo,
+  'React Native': ReactLogo,
+  'Next.js': NextJsLogo,
+  TypeScript: TypeScriptLogo,
+  'Tailwind CSS': TailwindLogo,
+  'Node.js': NodeJsLogo,
+  MongoDB: MongoDbLogo,
+  PostgreSQL: PostgresLogo,
+  Firebase: FirebaseLogo,
+  Firestore: FirebaseLogo,
+  'Firebase Realtime Database': FirebaseLogo,
+  'Firebase Cloud Functions': FirebaseLogo,
+  'Electron.js': ElectronLogo,
+  Git: GitLogo,
+  GitHub: GitHubIcon,
+};
+
+const MARQUEE_ITEMS = [
+  { name: 'React', Icon: ReactLogo },
+  { name: 'Next.js', Icon: NextJsLogo },
+  { name: 'TypeScript', Icon: TypeScriptLogo },
+  { name: 'Node.js', Icon: NodeJsLogo },
+  { name: 'Express.js', Icon: Server },
+  { name: 'MongoDB', Icon: MongoDbLogo },
+  { name: 'PostgreSQL', Icon: PostgresLogo },
+  { name: 'Firebase', Icon: FirebaseLogo },
+  { name: 'React Native', Icon: ReactLogo },
+  { name: 'Electron', Icon: ElectronLogo },
+  { name: 'Tailwind CSS', Icon: TailwindLogo },
+  { name: 'Git', Icon: GitLogo },
+  { name: 'GitHub', Icon: GitHubIcon },
+];
+
 export default function Skills() {
+  const prefersReducedMotion = useReducedMotion();
+  const [marqueePaused, setMarqueePaused] = useState(false);
+
   return (
     <section
       id="skills"
-      className="border-b border-zinc-200/80 bg-[#FAFAFA] py-16 dark:border-white/10 dark:bg-[#07090E] sm:py-20"
+      className="border-b border-zinc-200/80 bg-[#FAFAFA] py-14 dark:border-white/10 dark:bg-[#07090E] sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-8 lg:grid-cols-12">
-          {/* Left Intro Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-3"
-          >
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#F97316]">
-              <span className="h-[2px] w-4 rounded-full bg-[#F97316]" aria-hidden="true" />
-              Tech Stack
-            </span>
-            <h2 className="mt-2.5 font-heading text-2xl font-bold uppercase tracking-[-0.02em] text-zinc-900 dark:text-white sm:text-3xl">
-              Technical Skills
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Technologies &amp; tools I work with to build modern and scalable solutions.
-            </p>
-          </motion.div>
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
+          <SectionHeading
+            eyebrow="Technical Skills"
+            title="Technologies & Tools"
+            description="A verified full-stack toolkit for building web, mobile, and desktop applications."
+            className="mb-0"
+          />
 
-          {/* Right 4-Column Skill Cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-9 xl:grid-cols-4">
-            {skillGroups.map((group, idx) => {
-              const Icon = CATEGORY_ICONS[group.category] || Code2;
-              return (
-                <motion.div
-                  key={group.category}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.4, delay: idx * 0.06 }}
-                >
-                  <SpotlightCard className="h-full p-5">
-                    <div className="flex items-center gap-2.5 border-b border-zinc-200/80 pb-3 dark:border-white/10">
-                      <Icon className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
-                      <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
-                        {group.category}
-                      </h3>
-                    </div>
-
-                    <ul className="mt-3.5 flex flex-wrap gap-2 sm:block sm:space-y-2">
-                      {group.items.map((skill) => (
-                        <li
-                          key={skill}
-                          className="inline-flex items-center gap-2 rounded-lg border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:text-[#F97316] dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:text-[#fb923c] sm:flex sm:border-0 sm:bg-transparent sm:px-1.5 sm:py-1 sm:text-sm dark:sm:bg-transparent"
-                        >
-                          <span
-                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F97316]"
-                            aria-hidden="true"
-                          />
-                          <span>{skill}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </SpotlightCard>
-                </motion.div>
-              );
-            })}
-          </div>
+          {!prefersReducedMotion && (
+            <button
+              type="button"
+              onClick={() => setMarqueePaused((p) => !p)}
+              aria-pressed={marqueePaused}
+              aria-label={marqueePaused ? 'Play technology marquee' : 'Pause technology marquee'}
+              className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 transition-colors hover:border-[#F97316]/50 hover:text-[#ea580c] dark:border-white/10 dark:bg-[#0E1219] dark:text-zinc-300 dark:hover:text-[#F97316]"
+            >
+              {marqueePaused ? (
+                <>
+                  <Play className="h-3 w-3" aria-hidden="true" />
+                  <span>Resume Strip</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="h-3 w-3" aria-hidden="true" />
+                  <span>Pause Strip</span>
+                </>
+              )}
+            </button>
+          )}
         </div>
+
+        {/* Seamless Technology Marquee */}
+        {!prefersReducedMotion && (
+          <div
+            className="group/marquee relative mb-8 overflow-hidden rounded-xl border border-zinc-200/80 bg-white py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] dark:border-white/10 dark:bg-[#0E1219]"
+            aria-label="Core technologies strip"
+          >
+            <div
+              className={`flex w-max gap-3 ${
+                marqueePaused
+                  ? 'animate-marquee animate-marquee-paused'
+                  : 'animate-marquee group-hover/marquee:animate-marquee-paused group-focus-within/marquee:animate-marquee-paused'
+              }`}
+            >
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => {
+                const TechIcon = item.Icon;
+                return (
+                  <span
+                    key={`${item.name}-${idx}`}
+                    tabIndex={idx < MARQUEE_ITEMS.length ? 0 : -1}
+                    aria-hidden={idx >= MARQUEE_ITEMS.length}
+                    className="inline-flex items-center gap-2 rounded-lg border border-zinc-200/80 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-[#F97316]/50 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-200"
+                  >
+                    <TechIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span>{item.name}</span>
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* 6 Bento-Style Skill Category Cards */}
+        <StaggerContainer className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group) => {
+            const CategoryIcon = CATEGORY_ICONS[group.category] || Code2;
+            return (
+              <StaggerItem key={group.category} className="flex">
+                <SpotlightCard className="w-full p-5">
+                  <div className="flex items-center gap-2.5 border-b border-zinc-200/80 pb-3 dark:border-white/10">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F97316]/10 text-[#F97316] transition-transform duration-200 group-hover:scale-105">
+                      <CategoryIcon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-sm font-bold text-zinc-900 dark:text-white sm:text-base">
+                      {group.category}
+                    </h3>
+                  </div>
+
+                  <div className="mt-3.5 flex flex-wrap gap-2">
+                    {group.items.map((skill) => {
+                      const BrandIcon = SKILL_ICON_MAP[skill];
+                      return (
+                        <span
+                          key={skill}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-[#F97316]/50 hover:text-[#ea580c] dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:text-[#F97316]"
+                        >
+                          {BrandIcon && <BrandIcon className="h-3.5 w-3.5 shrink-0" />}
+                          <span>{skill}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </SpotlightCard>
+              </StaggerItem>
+            );
+          })}
+        </StaggerContainer>
       </div>
     </section>
   );

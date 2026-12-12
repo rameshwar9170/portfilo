@@ -1,148 +1,144 @@
-import { motion } from 'framer-motion';
-import { GraduationCap, Briefcase, Award, FolderGit2, Cpu } from 'lucide-react';
+import {
+  GraduationCap,
+  Briefcase,
+  Layers,
+  Target,
+  Code2,
+  Rocket,
+  MapPin,
+} from 'lucide-react';
+import SectionHeading from './SectionHeading';
 import SpotlightCard from './SpotlightCard';
-import { personalInfo, education, experiences } from '../data/portfolio';
+import { FadeIn, StaggerContainer, StaggerItem } from './Motion';
+import {
+  personalInfo,
+  professionalStrengths,
+  education,
+  experiences,
+  getExperienceDuration,
+} from '../data/portfolio';
 
-const STAT_ICONS = [Award, FolderGit2, Cpu];
+const STRENGTH_ICONS = [Layers, Target, Code2, Rocket];
 
 export default function About() {
   const latestEdu = education[0];
   const currentExp = experiences[0];
+  const experienceDuration = getExperienceDuration(personalInfo.employmentStartDate);
 
   return (
     <section
       id="about"
-      className="border-b border-zinc-200/80 bg-zinc-50/70 py-16 dark:border-white/10 dark:bg-[#07090E] sm:py-20"
+      className="border-b border-zinc-200/80 bg-zinc-50/70 py-14 dark:border-white/10 dark:bg-[#07090E] sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* 3-Column Reference Layout: Photo | About Narrative + Stats | Education & Current Role */}
-        <div className="grid items-stretch gap-8 lg:grid-cols-12">
-          {/* Left: Portrait Card (desktop only so mobile doesn't repeat Hero portrait back-to-back) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="hidden lg:col-span-3 lg:block"
-          >
-            <SpotlightCard className="h-full overflow-hidden p-2">
-              <div className="relative h-full min-h-[240px] overflow-hidden rounded-xl">
-                <img
-                  src={personalInfo.profileImage}
-                  alt={`${personalInfo.name} working`}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090E]/70 via-transparent to-transparent"
-                />
+        <SectionHeading
+          eyebrow="About Me"
+          title="Turning Complex Business Requirements Into Simple Digital Solutions."
+          className="mb-8 sm:mb-10"
+        />
+
+        {/* Modern Asymmetric Bento Grid */}
+        <div className="grid items-stretch gap-5 lg:grid-cols-12">
+          {/* Large Intro Bento Card */}
+          <FadeIn className="lg:col-span-7">
+            <SpotlightCard className="h-full p-6 sm:p-7">
+              <div className="flex h-full flex-col justify-between">
+                <div className="space-y-3.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+                  {personalInfo.aboutSummary.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-zinc-200/80 pt-4 text-xs font-medium dark:border-white/10">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-zinc-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
+                    <MapPin className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+                    {personalInfo.location}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#F97316]/30 bg-[#F97316]/10 px-3 py-1.5 text-[#ea580c] dark:text-[#fb923c]">
+                    {experienceDuration} Commercial Experience
+                  </span>
+                </div>
               </div>
             </SpotlightCard>
-          </motion.div>
+          </FadeIn>
 
-          {/* Center: About Me + Inline Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.06 }}
-            className="flex flex-col justify-between lg:col-span-6"
-          >
-            <div>
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#F97316]">
-                <span className="h-[2px] w-4 rounded-full bg-[#F97316]" aria-hidden="true" />
-                About Me
-              </span>
+          {/* Right Bento Column: Current Role, Education + 4 Strengths */}
+          <div className="flex flex-col gap-5 lg:col-span-5">
+            <StaggerContainer className="grid gap-4 sm:grid-cols-2">
+              {currentExp && (
+                <StaggerItem>
+                  <SpotlightCard className="h-full p-4">
+                    <div className="flex items-start gap-2.5">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F97316]/10 text-[#F97316] transition-transform duration-200 group-hover:scale-105">
+                        <Briefcase className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                          Current Role
+                        </p>
+                        <p className="truncate text-xs font-bold text-zinc-900 dark:text-white">
+                          {currentExp.role}
+                        </p>
+                        <p className="truncate text-[11px] text-zinc-600 dark:text-zinc-400">
+                          {currentExp.company}
+                        </p>
+                        <p className="mt-0.5 text-[11px] font-medium text-[#ea580c] dark:text-[#F97316]">
+                          {currentExp.period}
+                        </p>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </StaggerItem>
+              )}
 
-              <h2 className="mt-2.5 font-heading text-2xl font-bold tracking-[-0.03em] text-zinc-900 dark:text-white sm:text-3xl">
-                I&apos;m a passionate developer who loves building digital products.
-              </h2>
+              {latestEdu && (
+                <StaggerItem>
+                  <SpotlightCard className="h-full p-4">
+                    <div className="flex items-start gap-2.5">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F97316]/10 text-[#F97316] transition-transform duration-200 group-hover:scale-105">
+                        <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                          Education
+                        </p>
+                        <p className="truncate text-xs font-bold text-zinc-900 dark:text-white">
+                          {latestEdu.degree}
+                        </p>
+                        <p className="text-[11px] leading-snug text-zinc-600 dark:text-zinc-400">
+                          {latestEdu.institution} ({latestEdu.period})
+                        </p>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </StaggerItem>
+              )}
+            </StaggerContainer>
 
-              <div className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
-                {personalInfo.aboutSummary.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-
-            {/* Inline Stats Row (compact 3-col on mobile & desktop) */}
-            <div className="mt-6 grid grid-cols-3 gap-2.5 border-t border-zinc-200/80 pt-6 dark:border-white/10 sm:gap-4">
-              {personalInfo.stats.map((stat, idx) => {
-                const Icon = STAT_ICONS[idx % STAT_ICONS.length];
+            {/* 4 Strength Bento Tiles */}
+            <StaggerContainer className="grid flex-1 gap-3.5 sm:grid-cols-2">
+              {professionalStrengths.map((item, idx) => {
+                const Icon = STRENGTH_ICONS[idx % STRENGTH_ICONS.length];
                 return (
-                  <div
-                    key={stat.label}
-                    className="flex flex-col items-center rounded-xl border border-zinc-200/80 bg-white p-3 text-center dark:border-white/10 dark:bg-[#0E1219] sm:flex-row sm:items-center sm:gap-3 sm:border-0 sm:bg-transparent sm:p-0 sm:text-left dark:sm:bg-transparent"
-                  >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F97316]/25 bg-[#F97316]/10 text-[#F97316] sm:h-10 sm:w-10 sm:rounded-xl">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <div className="mt-1.5 sm:mt-0">
-                      <p className="font-heading text-lg font-extrabold text-zinc-900 dark:text-white sm:text-xl">
-                        {stat.value}
-                      </p>
-                      <p className="text-[11px] leading-tight text-zinc-500 dark:text-zinc-400 sm:text-xs">
-                        {stat.label}
-                      </p>
-                    </div>
-                  </div>
+                  <StaggerItem key={item.title} className="flex">
+                    <SpotlightCard className="flex w-full flex-col justify-between p-4">
+                      <div>
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F97316]/10 text-[#F97316] transition-transform duration-200 group-hover:scale-110">
+                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                        </div>
+                        <h3 className="mt-2.5 text-xs font-bold text-zinc-900 dark:text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-[11px] leading-snug text-zinc-600 dark:text-zinc-400">
+                          {item.description}
+                        </p>
+                      </div>
+                    </SpotlightCard>
+                  </StaggerItem>
                 );
               })}
-            </div>
-          </motion.div>
-
-          {/* Right: Stacked Education & Current Role Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.12 }}
-            className="flex flex-col justify-between gap-4 lg:col-span-3"
-          >
-            {latestEdu && (
-              <SpotlightCard className="flex-1 p-5">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F97316]/25 bg-[#F97316]/10 text-[#F97316]">
-                    <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Education</p>
-                    <h3 className="mt-0.5 text-sm font-bold text-zinc-900 dark:text-white">
-                      {latestEdu.degree}
-                    </h3>
-                    <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-                      {latestEdu.institution} ({latestEdu.period})
-                    </p>
-                  </div>
-                </div>
-              </SpotlightCard>
-            )}
-
-            {currentExp && (
-              <SpotlightCard className="flex-1 p-5">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F97316]/25 bg-[#F97316]/10 text-[#F97316]">
-                    <Briefcase className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                      Current Role
-                    </p>
-                    <h3 className="mt-0.5 text-sm font-bold text-zinc-900 dark:text-white">
-                      {currentExp.role}
-                    </h3>
-                    <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-                      {currentExp.company}
-                    </p>
-                    <p className="mt-0.5 text-[11px] font-medium text-[#F97316]">
-                      {currentExp.period}
-                    </p>
-                  </div>
-                </div>
-              </SpotlightCard>
-            )}
-          </motion.div>
+            </StaggerContainer>
+          </div>
         </div>
       </div>
     </section>

@@ -4,11 +4,12 @@ import { useTheme } from './hooks/useTheme';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
 import Services from './components/Services';
 import Projects from './components/Projects';
+import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Education from './components/Education';
+import WorkProcess from './components/WorkProcess';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
@@ -17,6 +18,7 @@ import CommandPalette from './components/CommandPalette';
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [selectedProjectType, setSelectedProjectType] = useState('');
 
   const handlePaletteClose = (action) => {
     setPaletteOpen(action === 'open');
@@ -33,12 +35,13 @@ export default function App() {
         <main id="main-content">
           <Hero />
           <About />
-          <Skills />
-          <Services />
+          <Services onSelectService={(type) => setSelectedProjectType(type)} />
           <Projects />
+          <Skills />
           <Experience />
           <Education />
-          <Contact />
+          <WorkProcess />
+          <Contact selectedProjectType={selectedProjectType} />
         </main>
         <Footer />
         <BackToTop />

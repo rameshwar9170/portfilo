@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Sun, Moon, Menu, X, Command, Download } from 'lucide-react';
+import { Sun, Moon, Menu, X, Command, Download, ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#hero', id: 'hero' },
   { label: 'About', href: '#about', id: 'about' },
-  { label: 'Skills', href: '#skills', id: 'skills' },
   { label: 'Services', href: '#services', id: 'services' },
   { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Skills', href: '#skills', id: 'skills' },
   { label: 'Experience', href: '#experience', id: 'experience' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
@@ -77,7 +77,7 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
       >
         {/* Brand */}
         <a href="#hero" className="group flex items-center gap-2.5 text-zinc-900 dark:text-white">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F97316] font-heading text-sm font-extrabold text-white shadow-sm shadow-[#F97316]/30 transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F97316] font-heading text-sm font-extrabold text-white shadow-sm shadow-[#F97316]/25 transition-transform duration-200 group-hover:scale-105">
             {personalInfo.initials}
           </span>
           <div className="leading-tight">
@@ -91,7 +91,7 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-0.5 xl:gap-1 lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -99,7 +99,7 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`relative rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-3 ${
                   isActive
                     ? 'text-[#F97316]'
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white'
@@ -110,7 +110,7 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
                   <motion.span
                     layoutId="activeNavIndicator"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-x-3 -bottom-1 h-0.5 rounded-full bg-[#F97316]"
+                    className="absolute inset-x-2.5 -bottom-1 h-0.5 rounded-full bg-[#F97316]"
                   />
                 )}
               </a>
@@ -123,17 +123,26 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
           <a
             href={personalInfo.resumeUrl}
             download="Rameshwar_Chate_Resume.pdf"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F97316] to-[#ea580c] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#F97316]/25 transition-all hover:brightness-110"
+            title="Download Resume (PDF)"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#F97316]/50 hover:text-[#F97316] dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-200 dark:hover:border-[#F97316]/50"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            Download Resume
+            <Download className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#ea580c] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm shadow-[#F97316]/20 transition-all duration-200 hover:bg-[#c2410c] active:scale-[0.98] dark:bg-[#F97316] dark:hover:bg-[#ea580c]"
+          >
+            <span>Hire Me</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
           <button
             type="button"
             onClick={onOpenPalette}
             aria-label="Open quick command palette"
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50/80 px-2.5 py-2 text-xs font-medium text-zinc-600 transition-colors hover:border-[#F97316]/50 hover:text-[#F97316] dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:text-white"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50/80 px-2 text-xs font-medium text-zinc-600 transition-colors hover:border-[#F97316]/50 hover:text-[#F97316] dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:text-white"
           >
             <Command className="h-3.5 w-3.5" aria-hidden="true" />
             <span>K</span>
@@ -143,7 +152,7 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-[#F97316]/50 hover:text-[#F97316] dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:text-white"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-[#F97316]/50 hover:text-[#F97316] dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:text-white"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -209,15 +218,26 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
                   </a>
                 );
               })}
-              <a
-                href={personalInfo.resumeUrl}
-                download="Rameshwar_Chate_Resume.pdf"
-                onClick={() => setMenuOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl border border-[#F97316]/40 bg-[#F97316]/10 px-4 py-2.5 text-sm font-semibold text-[#F97316]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download Resume
-              </a>
+
+              <div className="mt-2 grid grid-cols-2 gap-2 pt-2">
+                <a
+                  href={personalInfo.resumeUrl}
+                  download="Rameshwar_Chate_Resume.pdf"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-xs font-semibold text-zinc-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200"
+                >
+                  <Download className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+                  Resume
+                </a>
+                <a
+                  href="#contact"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#F97316] px-3 py-2.5 text-xs font-semibold text-white"
+                >
+                  Hire Me
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </motion.div>
         )}
