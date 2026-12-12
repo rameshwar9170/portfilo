@@ -13,10 +13,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-zinc-200 bg-zinc-50 py-10 dark:border-zinc-800 dark:bg-zinc-950">
+    <footer className="border-t border-zinc-200/80 bg-zinc-50/70 py-10 dark:border-white/10 dark:bg-[#08080A]">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
         <div className="text-center sm:text-left">
-          <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <p className="font-heading text-sm font-semibold text-zinc-900 dark:text-[#F4F4F5]">
             {personalInfo.name}
           </p>
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
@@ -29,7 +29,7 @@ export default function Footer() {
             <a
               key={link.href}
               href={link.href}
-              className="text-xs font-medium text-zinc-600 transition-colors hover:text-accent-600 dark:text-zinc-400 dark:hover:text-accent-400"
+              className="text-xs font-medium text-zinc-600 transition-colors hover:text-[#6C63FF] dark:text-zinc-400 dark:hover:text-white"
             >
               {link.label}
             </a>

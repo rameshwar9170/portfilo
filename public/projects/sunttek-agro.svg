@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#0f172a"/>
+  <circle cx="650" cy="100" r="180" fill="#22c55e" fill-opacity="0.14"/>
+  <rect x="88" y="68" width="624" height="344" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="124" y="116" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="700">Sunttek Agro — E-Commerce Storefront</text>
+  <rect x="124" y="146" width="172" height="234" rx="12" fill="#0f172a" stroke="#334155"/>
+  <rect x="314" y="146" width="172" height="234" rx="12" fill="#0f172a" stroke="#334155"/>
+  <rect x="504" y="146" width="172" height="234" rx="12" fill="#0f172a" stroke="#22c55e" stroke-opacity="0.45"/>
+</svg>

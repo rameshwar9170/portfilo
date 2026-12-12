@@ -169,9 +169,9 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
             exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900"
+            className="w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0F0F13]"
           >
-            <div className="flex items-center gap-3 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+            <div className="flex items-center gap-3 border-b border-zinc-200 px-4 py-3 dark:border-white/10">
               <Search className="h-4 w-4 text-zinc-400" aria-hidden="true" />
               <input
                 type="text"
@@ -204,7 +204,7 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
                       key={item.id}
                       type="button"
                       onClick={item.action}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm text-zinc-700 transition-colors hover:bg-accent-50 hover:text-accent-700 dark:text-zinc-300 dark:hover:bg-accent-950/60 dark:hover:text-accent-300"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm text-zinc-700 transition-colors hover:bg-[#6C63FF]/10 hover:text-[#6C63FF] dark:text-zinc-300 dark:hover:bg-[#6C63FF]/15 dark:hover:text-white"
                     >
                       <span className="flex items-center gap-2.5 font-medium">
                         <Icon className="h-4 w-4 opacity-70" aria-hidden="true" />
@@ -219,7 +219,7 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-zinc-200 bg-zinc-50 px-4 py-2 text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+            <div className="flex items-center justify-between border-t border-zinc-200 bg-zinc-50 px-4 py-2 text-[11px] text-zinc-500 dark:border-white/10 dark:bg-[#08080A] dark:text-zinc-400">
               <span>Quick navigation &amp; actions</span>
               <span>ESC to close</span>
             </div>

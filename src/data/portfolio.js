@@ -64,7 +64,7 @@ export const experiences = [
     period: 'Apr 2026 – Present',
     current: true,
     highlights: [
-      'Architecting and developing full-stack web and mobile products including iCoded CRM and HRNexus HRMS.',
+      'Architecting and developing full-stack web and mobile products including iCoded CRM and HRNexus CRM.',
       'Building reusable React.js and React Native UI components integrated with Node.js/Express.js REST APIs.',
       'Collaborating across product and engineering to optimize database queries, state management, and deployment pipelines.',
     ],

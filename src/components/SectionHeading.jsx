@@ -10,11 +10,11 @@ export default function SectionHeading({ eyebrow, title, description, className 
       className={`max-w-2xl ${className}`}
     >
       {eyebrow && (
-        <span className="inline-block text-xs font-semibold uppercase tracking-widest text-accent-600 dark:text-accent-400">
+        <span className="inline-block text-xs font-semibold uppercase tracking-widest text-[#6C63FF]">
           {eyebrow}
         </span>
       )}
-      <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl lg:text-4xl">
+      <h2 className="mt-2 font-heading text-2xl font-bold tracking-[-0.03em] text-zinc-900 dark:text-[#F4F4F5] sm:text-3xl lg:text-4xl">
         {title}
       </h2>
       {description && (

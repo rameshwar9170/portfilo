@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Eye, X, Lock, Building2, CheckCircle2 } from 'lucide-react';
 import SectionHeading from './SectionHeading';
+import SpotlightCard from './SpotlightCard';
 import { GitHubIcon } from './SocialIcons';
 import { projects, PROJECT_CATEGORIES } from '../data/projects';
 
@@ -29,7 +30,10 @@ export default function Projects() {
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="bg-white py-20 dark:bg-zinc-950 sm:py-24">
+    <section
+      id="projects"
+      className="border-b border-zinc-200/80 bg-[#FAFAFA] py-20 dark:border-white/10 dark:bg-[#08080A] sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-6 sm:mb-10 md:flex-row md:items-end">
           <SectionHeading
@@ -43,7 +47,7 @@ export default function Projects() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="inline-flex w-full flex-wrap justify-between gap-1 rounded-xl border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-800 dark:bg-zinc-900 sm:w-auto sm:justify-start sm:gap-1.5"
+            className="inline-flex w-full flex-wrap justify-between gap-1 rounded-xl border border-zinc-200 bg-white p-1 dark:border-white/10 dark:bg-[#0F0F13] sm:w-auto sm:justify-start sm:gap-1.5"
           >
             {PROJECT_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -57,14 +61,14 @@ export default function Projects() {
                   className={`relative rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                     isActive
                       ? 'text-white'
-                      : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                      : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="activeProjectFilter"
                       transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-accent-600 shadow-sm dark:bg-accent-500"
+                      className="absolute inset-0 rounded-lg bg-[#6C63FF] shadow-sm"
                     />
                   )}
                   <span className="relative z-10">{category}</span>
@@ -85,95 +89,117 @@ export default function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.3 }}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/40 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/70"
+                className="flex"
               >
-                <div className="relative aspect-[5/3] overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950">
-                  <img
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    loading="lazy"
-                    width="800"
-                    height="480"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  {project.featured && (
-                    <span className="absolute left-3 top-3 rounded-full bg-accent-600/95 px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm">
-                      Featured
-                    </span>
-                  )}
-                  <span className="absolute right-3 top-3 rounded-full border border-zinc-200/80 bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-zinc-700 backdrop-blur-sm dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-300">
-                    {project.category}
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  {project.company && (
-                    <p className="mb-1 text-xs font-medium text-accent-600 dark:text-accent-400">
-                      {project.company}
-                    </p>
-                  )}
-                  <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {project.description}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-                      >
-                        {tech}
+                <SpotlightCard className="flex w-full flex-col">
+                  <div className="flex h-full flex-col">
+                    <div className="relative aspect-[16/10] overflow-hidden border-b border-zinc-200/80 bg-zinc-900 dark:border-white/10 dark:bg-[#08080A]">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} preview`}
+                        loading="lazy"
+                        width="800"
+                        height="500"
+                        onError={(e) => {
+                          if (
+                            project.fallbackImage &&
+                            e.currentTarget.src !== window.location.origin + project.fallbackImage
+                          ) {
+                            e.currentTarget.src = project.fallbackImage;
+                          }
+                        }}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080A]/90 via-[#08080A]/30 to-transparent"
+                      />
+                      {project.featured && (
+                        <span className="absolute left-3 top-3 rounded-lg bg-[#6C63FF] px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-sm">
+                          Featured
+                        </span>
+                      )}
+                      <span className="absolute right-3 top-3 rounded-lg border border-white/15 bg-[#08080A]/75 px-2.5 py-0.5 text-xs font-semibold text-zinc-100 backdrop-blur-sm">
+                        {project.category}
                       </span>
-                    ))}
+                      <div className="absolute inset-x-0 bottom-0 p-4">
+                        {project.company && (
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a59eff]">
+                            {project.company}
+                          </p>
+                        )}
+                        <p className="mt-0.5 line-clamp-1 text-sm font-bold text-white">
+                          {project.title}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="text-lg font-bold text-zinc-900 dark:text-[#F4F4F5]">
+                        {project.title}
+                      </h3>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                        {project.description}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.tech.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-lg border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-6 flex items-center gap-2.5 border-t border-zinc-200/80 pt-4 dark:border-white/10">
+                        {project.liveUrl ? (
+                          <>
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6C63FF] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5a50f5]"
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                              Live Site
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedProject(project)}
+                              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#6C63FF]/50 hover:text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:text-white"
+                            >
+                              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                              Details
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProject(project)}
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6C63FF] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5a50f5]"
+                          >
+                            <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                            View Details
+                          </button>
+                        )}
+
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${project.title} GitHub repository`}
+                            className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white p-2 text-zinc-700 transition-colors hover:border-[#6C63FF]/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300"
+                          >
+                            <GitHubIcon className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </div>
-
-                  <div className="mt-6 flex items-center gap-2.5 border-t border-zinc-100 pt-4 dark:border-zinc-800">
-                    {project.liveUrl ? (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-600"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        Live Site
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProject(project)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-600"
-                      >
-                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                        Case Study
-                      </button>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                    >
-                      <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                      Details
-                    </button>
-
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.title} GitHub repository`}
-                        className="inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                      >
-                        <GitHubIcon className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
+                </SpotlightCard>
               </motion.article>
             ))}
           </AnimatePresence>
@@ -188,7 +214,7 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           >
             <motion.div
               role="dialog"
@@ -199,24 +225,24 @@ export default function Projects() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 sm:p-7"
+              className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#0F0F13] sm:p-7"
             >
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 text-zinc-500 transition-colors hover:border-[#6C63FF]/50 hover:text-zinc-900 dark:border-white/10 dark:text-zinc-400 dark:hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
 
               <div className="pr-8">
-                <span className="inline-block rounded-full bg-accent-50 px-2.5 py-0.5 text-xs font-semibold text-accent-700 dark:bg-accent-950/70 dark:text-accent-300">
+                <span className="inline-block rounded-lg border border-[#6C63FF]/20 bg-[#6C63FF]/10 px-2.5 py-0.5 text-xs font-semibold text-[#6C63FF]">
                   {selectedProject.category}
                 </span>
                 <h3
                   id="modal-project-title"
-                  className="mt-2 text-xl font-bold text-zinc-900 dark:text-zinc-50 sm:text-2xl"
+                  className="mt-2 text-xl font-bold text-zinc-900 dark:text-[#F4F4F5] sm:text-2xl"
                 >
                   {selectedProject.title}
                 </h3>
@@ -228,11 +254,19 @@ export default function Projects() {
                 )}
               </div>
 
-              <div className="mt-4 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+              <div className="mt-4 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-900 dark:border-white/10">
                 <img
                   src={selectedProject.image}
                   alt={`${selectedProject.title} preview`}
-                  className="aspect-[5/3] w-full object-cover"
+                  onError={(e) => {
+                    if (
+                      selectedProject.fallbackImage &&
+                      e.currentTarget.src !== window.location.origin + selectedProject.fallbackImage
+                    ) {
+                      e.currentTarget.src = selectedProject.fallbackImage;
+                    }
+                  }}
+                  className="aspect-[16/10] w-full object-cover object-top"
                 />
               </div>
 
@@ -249,7 +283,7 @@ export default function Projects() {
                     {selectedProject.highlights.map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-accent-600 dark:text-accent-400"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#6C63FF]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -267,7 +301,7 @@ export default function Projects() {
                   {selectedProject.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                      className="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300"
                     >
                       {tech}
                     </span>
@@ -275,13 +309,13 @@ export default function Projects() {
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-zinc-200/80 pt-5 dark:border-white/10">
                 {selectedProject.liveUrl && (
                   <a
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-600"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#6C63FF] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5a50f5]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     Visit Live Site
@@ -293,13 +327,13 @@ export default function Projects() {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#6C63FF]/50 dark:border-white/10 dark:text-zinc-300"
                   >
                     <GitHubIcon className="h-3.5 w-3.5" />
                     View Source
                   </a>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+                  <span className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-500 dark:border-white/10 dark:bg-white/[0.02] dark:text-zinc-400">
                     <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                     Private / Client Repository
                   </span>
