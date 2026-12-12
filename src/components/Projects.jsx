@@ -32,13 +32,13 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="border-b border-zinc-200/80 bg-[#FAFAFA] py-20 dark:border-white/10 dark:bg-[#08080A] sm:py-24"
+      className="border-b border-zinc-200/80 bg-[#FAFAFA] py-20 dark:border-white/10 dark:bg-[#07090E] sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-6 sm:mb-10 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="Projects"
-            title="Selected Work"
+            eyebrow="Featured Projects"
+            title="My Recent Work"
             description="Production applications built across web, mobile, and full-stack architectures."
             className="mb-0"
           />
@@ -47,7 +47,7 @@ export default function Projects() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="inline-flex w-full flex-wrap justify-between gap-1 rounded-xl border border-zinc-200 bg-white p-1 dark:border-white/10 dark:bg-[#0F0F13] sm:w-auto sm:justify-start sm:gap-1.5"
+            className="inline-flex w-full flex-wrap justify-between gap-1 rounded-xl border border-zinc-200 bg-white p-1 dark:border-white/10 dark:bg-[#0E1219] sm:w-auto sm:justify-start sm:gap-1.5"
           >
             {PROJECT_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -58,17 +58,16 @@ export default function Projects() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`relative rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
-                    isActive
-                      ? 'text-white'
-                      : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-                  }`}
+                  className={`relative rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:text-sm ${isActive
+                    ? 'text-white'
+                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+                    }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="activeProjectFilter"
                       transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-[#6C63FF] shadow-sm"
+                      className="absolute inset-0 rounded-lg bg-[#F97316] shadow-sm shadow-[#F97316]/30"
                     />
                   )}
                   <span className="relative z-10">{category}</span>
@@ -93,7 +92,7 @@ export default function Projects() {
               >
                 <SpotlightCard className="flex w-full flex-col">
                   <div className="flex h-full flex-col">
-                    <div className="relative aspect-[16/10] overflow-hidden border-b border-zinc-200/80 bg-zinc-900 dark:border-white/10 dark:bg-[#08080A]">
+                    <div className="relative aspect-[16/10] overflow-hidden border-b border-zinc-200/80 bg-zinc-900 dark:border-white/10 dark:bg-[#07090E]">
                       <img
                         src={project.image}
                         alt={`${project.title} preview`}
@@ -112,19 +111,19 @@ export default function Projects() {
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080A]/90 via-[#08080A]/30 to-transparent"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090E]/95 via-[#07090E]/35 to-transparent"
                       />
                       {project.featured && (
-                        <span className="absolute left-3 top-3 rounded-lg bg-[#6C63FF] px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-sm">
+                        <span className="absolute left-3 top-3 rounded-lg bg-[#F97316] px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-sm">
                           Featured
                         </span>
                       )}
-                      <span className="absolute right-3 top-3 rounded-lg border border-white/15 bg-[#08080A]/75 px-2.5 py-0.5 text-xs font-semibold text-zinc-100 backdrop-blur-sm">
+                      <span className="absolute right-3 top-3 rounded-lg border border-white/15 bg-[#07090E]/80 px-2.5 py-0.5 text-xs font-semibold text-zinc-100 backdrop-blur-sm">
                         {project.category}
                       </span>
                       <div className="absolute inset-x-0 bottom-0 p-4">
                         {project.company && (
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a59eff]">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#fb923c]">
                             {project.company}
                           </p>
                         )}
@@ -135,7 +134,7 @@ export default function Projects() {
                     </div>
 
                     <div className="flex flex-1 flex-col p-6">
-                      <h3 className="text-lg font-bold text-zinc-900 dark:text-[#F4F4F5]">
+                      <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
                         {project.title}
                       </h3>
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -160,7 +159,7 @@ export default function Projects() {
                               href={project.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6C63FF] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5a50f5]"
+                              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#F97316] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#ea580c]"
                             >
                               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                               Live Site
@@ -168,7 +167,7 @@ export default function Projects() {
                             <button
                               type="button"
                               onClick={() => setSelectedProject(project)}
-                              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#6C63FF]/50 hover:text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:text-white"
+                              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#F97316]/50 hover:text-[#F97316] dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:text-white"
                             >
                               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                               Details
@@ -178,7 +177,7 @@ export default function Projects() {
                           <button
                             type="button"
                             onClick={() => setSelectedProject(project)}
-                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6C63FF] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5a50f5]"
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#F97316] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#ea580c]"
                           >
                             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                             View Details
@@ -191,7 +190,7 @@ export default function Projects() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${project.title} GitHub repository`}
-                            className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white p-2 text-zinc-700 transition-colors hover:border-[#6C63FF]/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300"
+                            className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white p-2 text-zinc-700 transition-colors hover:border-[#F97316]/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300"
                           >
                             <GitHubIcon className="h-3.5 w-3.5" />
                           </a>
@@ -214,7 +213,7 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           >
             <motion.div
               role="dialog"
@@ -225,30 +224,30 @@ export default function Projects() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#0F0F13] sm:p-7"
+              className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#0E1219] sm:p-7"
             >
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 text-zinc-500 transition-colors hover:border-[#6C63FF]/50 hover:text-zinc-900 dark:border-white/10 dark:text-zinc-400 dark:hover:text-white"
+                className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 text-zinc-500 transition-colors hover:border-[#F97316]/50 hover:text-zinc-900 dark:border-white/10 dark:text-zinc-400 dark:hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
 
               <div className="pr-8">
-                <span className="inline-block rounded-lg border border-[#6C63FF]/20 bg-[#6C63FF]/10 px-2.5 py-0.5 text-xs font-semibold text-[#6C63FF]">
+                <span className="inline-block rounded-lg border border-[#F97316]/25 bg-[#F97316]/10 px-2.5 py-0.5 text-xs font-semibold text-[#F97316]">
                   {selectedProject.category}
                 </span>
                 <h3
                   id="modal-project-title"
-                  className="mt-2 text-xl font-bold text-zinc-900 dark:text-[#F4F4F5] sm:text-2xl"
+                  className="mt-2 text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl"
                 >
                   {selectedProject.title}
                 </h3>
                 {selectedProject.company && (
                   <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                    <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Building2 className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
                     Built at {selectedProject.company}
                   </p>
                 )}
@@ -283,7 +282,7 @@ export default function Projects() {
                     {selectedProject.highlights.map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#6C63FF]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#F97316]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -315,7 +314,7 @@ export default function Projects() {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#6C63FF] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5a50f5]"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#F97316] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#ea580c]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     Visit Live Site
@@ -327,7 +326,7 @@ export default function Projects() {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#6C63FF]/50 dark:border-white/10 dark:text-zinc-300"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#F97316]/50 dark:border-white/10 dark:text-zinc-300"
                   >
                     <GitHubIcon className="h-3.5 w-3.5" />
                     View Source

@@ -23,7 +23,7 @@ export const personalInfo = {
   resumeUrl: '/resume.pdf', // Replace public/resume.pdf with your actual resume PDF
   aboutSummary: [
     'I am a Full Stack Developer with ~1.6 years of hands-on experience designing, building, and shipping production web and mobile applications. My core strength lies in the React ecosystem—crafting responsive, accessible interfaces with React.js and cross-platform mobile experiences with React Native.',
-    'On the backend, I architect reliable RESTful services with Node.js and Express.js, backed by MongoDB, MySQL, and Firebase. From HRMS and CRM suites to custom business management platforms, I focus on clean code, performance, and seamless user experiences.',
+    'On the backend, I architect reliable RESTful services with Node.js and Express.js, backed by MongoDB, MySQL, and Firebase. From CRM and enterprise suites to custom business management platforms, I focus on clean code, performance, and seamless user experiences.',
   ],
   stats: [
     { label: 'Years Experience', value: '1.6+' },

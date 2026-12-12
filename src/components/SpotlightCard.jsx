@@ -16,14 +16,14 @@ export default function SpotlightCard({ children, className = '' }) {
         '--mx': `${coords.x}px`,
         '--my': `${coords.y}px`,
       }}
-      className={`group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#6C63FF]/40 dark:border-white/10 dark:bg-[#0F0F13] dark:hover:border-[#6C63FF]/40 ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#F97316]/45 dark:border-white/10 dark:bg-[#0E1219] dark:hover:border-[#F97316]/50 ${className}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            'radial-gradient(500px circle at var(--mx) var(--my), rgba(108, 99, 255, 0.11), transparent 45%)',
+            'radial-gradient(500px circle at var(--mx) var(--my), rgba(249, 115, 22, 0.12), transparent 45%)',
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

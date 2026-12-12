@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Send, Mail, Award, FolderGit2, Cpu } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 import { personalInfo } from '../data/portfolio';
 
@@ -41,7 +41,7 @@ function useTypingEffect(words, typingSpeed = 75, deletingSpeed = 45, pauseMs = 
   return text;
 }
 
-const CORE_STACK = ['React.js', 'React Native', 'Node.js', 'Express.js', 'MongoDB', 'MySQL', 'Firebase'];
+const STAT_ICONS = [Award, FolderGit2, Cpu];
 
 export default function Hero() {
   const typedRole = useTypingEffect(personalInfo.rolesTyping);
@@ -49,169 +49,178 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden border-b border-zinc-200/80 bg-[#FAFAFA] py-12 dark:border-white/10 dark:bg-[#08080A] sm:py-16 lg:py-20"
+      className="relative overflow-hidden border-b border-zinc-200/80 bg-[#FAFAFA] py-10 dark:border-white/10 dark:bg-[#07090E] sm:py-16 lg:py-20"
     >
-      {/* Subtle ambient gradient glow (replaces dot grid) */}
+      {/* Subtle warm ambient orange glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[760px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[#6C63FF]/10 blur-[120px] dark:bg-[#6C63FF]/15"
+        className="pointer-events-none absolute -top-24 right-1/4 h-[360px] w-[520px] rounded-full bg-[#F97316]/10 blur-[130px] dark:bg-[#F97316]/15"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Profile Photo (edge-blended with soft accent glow + refined badge) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
-            className="order-first flex justify-center lg:order-last lg:col-span-5 lg:justify-end"
-          >
-            <div className="relative w-60 sm:w-72 lg:w-[360px]">
-              {/* Soft #6C63FF accent glow behind portrait */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#6C63FF]/25 blur-[80px] dark:bg-[#6C63FF]/30"
-              />
-
-              {/* Edge-blended portrait */}
-              <div className="relative overflow-hidden [mask-image:radial-gradient(ellipse_78%_80%_at_50%_44%,#000_55%,transparent_100%)]">
-                <img
-                  src={personalInfo.profileImage}
-                  alt={`${personalInfo.name} - ${personalInfo.role}`}
-                  width="420"
-                  height="450"
-                  loading="eager"
-                  className="aspect-[4/4.3] w-full object-cover object-top"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAFAFA] via-transparent to-transparent dark:from-[#08080A]"
-                />
-              </div>
-
-              {/* Refined experience badge */}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl border border-zinc-200/90 bg-white/90 px-3.5 py-2 shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-[#0F0F13]/90 sm:left-2 sm:translate-x-0">
-                <p className="text-[10px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Experience
-                </p>
-                <p className="text-xs font-bold text-zinc-900 dark:text-[#F4F4F5] sm:text-sm">
-                  1.6+ Yrs <span className="text-[#6C63FF]">Full Stack</span>
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="text-center lg:col-span-7 lg:text-left"
+            className="text-center lg:col-span-5 lg:text-left"
           >
-            <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-lg border border-zinc-200 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-zinc-700 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                <span>Open to Full Stack roles</span>
-              </span>
-              <span className="hidden text-zinc-400 dark:text-zinc-600 sm:inline">•</span>
-              <span className="inline-flex items-center gap-1 text-zinc-500 dark:text-zinc-400">
-                <MapPin className="h-3 w-3" aria-hidden="true" />
-                {personalInfo.location}
-              </span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-700 shadow-sm dark:border-white/15 dark:bg-white/[0.06] dark:text-zinc-200">
+              <span aria-hidden="true">👋</span>
+              <span>Hi, I&apos;m</span>
             </div>
 
-            <h1 className="mt-5 text-3xl font-extrabold tracking-[-0.03em] text-zinc-900 dark:text-[#F4F4F5] sm:text-5xl lg:text-6xl">
-              Hi, I&apos;m <span className="text-[#6C63FF]">{personalInfo.name}</span>
+            <h1 className="mt-4 font-heading text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] text-zinc-900 dark:text-white sm:text-5xl lg:text-[60px] xl:text-[66px]">
+              <span className="block">Rameshwar</span>
+              <span className="block text-[#F97316]">Chate</span>
             </h1>
 
-            <div className="mt-2 flex min-h-[2rem] items-center justify-center text-lg font-semibold text-zinc-700 dark:text-zinc-300 sm:min-h-[2.25rem] sm:text-2xl lg:justify-start">
+            <div className="mt-3 flex min-h-[1.75rem] items-center justify-center text-sm font-semibold text-zinc-700 dark:text-zinc-200 sm:text-base lg:justify-start">
               <span>{typedRole}</span>
               <span
                 aria-hidden="true"
-                className="ml-1 inline-block h-5 w-0.5 animate-pulse bg-[#6C63FF] sm:h-6"
+                className="ml-1 inline-block h-4 w-0.5 animate-pulse bg-[#F97316]"
               />
             </div>
 
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base lg:mx-0 lg:text-lg">
+            <p className="mx-auto mt-3.5 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 lg:mx-0">
               {personalInfo.tagline}
             </p>
 
-            {/* CTA Buttons */}
+            {/* Pill CTA Buttons */}
             <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6C63FF] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#5a50f5]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F97316] to-[#ea580c] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#F97316]/25 transition-all hover:brightness-110"
               >
-                View Projects
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                View My Projects
               </a>
 
               <a
-                href={personalInfo.resumeUrl}
-                download="Rameshwar_Chate_Resume.pdf"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-[#6C63FF]/50 hover:text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.04] dark:text-[#F4F4F5] dark:hover:border-[#6C63FF]/50"
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-[#F97316]/60 hover:text-[#F97316] dark:border-white/20 dark:bg-white/[0.02] dark:text-white dark:hover:border-[#F97316]/60"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download Resume
+                <Send className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+                Contact Me
               </a>
             </div>
 
-            {/* Social Links */}
-            <div className="mt-7 flex items-center justify-center gap-3 lg:justify-start">
-              <span className="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Connect
-              </span>
-              <div className="h-px w-8 bg-zinc-200 dark:bg-white/10" aria-hidden="true" />
+            {/* Clean Social Icons Row */}
+            <div className="mt-7 flex items-center justify-center gap-4 text-zinc-500 dark:text-zinc-400 lg:justify-start">
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-[#6C63FF]/50 hover:text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:text-white"
+                className="transition-colors hover:text-[#F97316]"
               >
-                <GitHubIcon className="h-4 w-4" />
+                <GitHubIcon className="h-5 w-5" />
               </a>
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-[#6C63FF]/50 hover:text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:text-white"
+                className="transition-colors hover:text-[#F97316]"
               >
-                <LinkedInIcon className="h-4 w-4" />
+                <LinkedInIcon className="h-5 w-5" />
               </a>
               <a
                 href={`mailto:${personalInfo.email}`}
                 aria-label="Send email"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-[#6C63FF]/50 hover:text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:text-white"
+                className="transition-colors hover:text-[#F97316]"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-5 w-5" />
               </a>
             </div>
           </motion.div>
-        </div>
 
-        {/* Full-width Core Stack Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.15 }}
-          className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-zinc-200/80 pt-6 dark:border-white/10 sm:mt-12 md:flex-row"
-        >
-          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-            Core Stack
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
-            {CORE_STACK.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-[#6C63FF]/40 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </motion.div>
+          {/* Right Visual: Tilted Orange Geometric Frame + Portrait + Motto + 3-Stat Box */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
+            className="order-first relative flex flex-col items-center lg:order-last lg:col-span-7"
+          >
+            {/* Top-right 4x4 orange dot grid */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2 top-0 hidden grid-cols-4 gap-1.5 opacity-60 md:grid"
+            >
+              {Array.from({ length: 16 }).map((_, i) => (
+                <span key={i} className="h-1 w-1 rounded-full bg-[#F97316]" />
+              ))}
+            </div>
+
+            <div className="relative flex w-full flex-col items-center justify-center gap-6 md:flex-row md:items-end md:justify-center xl:justify-between">
+              {/* Portrait with tilted orange geometric backdrop */}
+              <div className="relative flex shrink-0 items-center justify-center">
+                {/* Tilted orange glowing square frame */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-72 w-64 -rotate-6 overflow-hidden rounded-2xl border border-[#F97316]/45 bg-gradient-to-br from-[#F97316]/85 via-[#ea580c]/35 to-[#07090E] shadow-2xl shadow-[#F97316]/25 sm:h-[340px] sm:w-[320px] xl:h-[390px] xl:w-[360px]"
+                >
+                  <div className="absolute -left-8 top-6 h-12 w-72 -rotate-45 bg-black/40" />
+                  <div className="absolute -right-8 bottom-8 h-10 w-72 -rotate-45 bg-black/35" />
+                </div>
+
+                {/* Edge-blended portrait */}
+                <div className="relative z-10 w-64 overflow-hidden rounded-2xl [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] sm:w-80 xl:w-[360px]">
+                  <img
+                    src={personalInfo.profileImage}
+                    alt={`${personalInfo.name} - ${personalInfo.role}`}
+                    width="420"
+                    height="460"
+                    loading="eager"
+                    className="aspect-[4/4.4] w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              {/* Right Column: Tilted Handwritten Motto + Bottom-Right 3-Stat Card */}
+              <div className="relative z-10 flex w-full max-w-xs flex-col items-center gap-6 md:w-auto md:max-w-none md:items-end md:pb-2">
+                <div className="hidden -rotate-6 text-center font-heading text-base font-bold italic leading-snug text-[#fb923c] md:block md:pr-2 xl:text-lg">
+                  <p>Turning</p>
+                  <p>Ideas into</p>
+                  <p>Digital Solutions</p>
+                  <svg
+                    viewBox="0 0 140 14"
+                    fill="none"
+                    aria-hidden="true"
+                    className="mt-1 w-28 text-[#F97316] xl:w-32"
+                  >
+                    <path
+                      d="M2 10C42 3 98 2 138 7"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+
+                {/* 3-Column Mini Stats Box */}
+                <div className="grid w-full grid-cols-3 divide-x divide-zinc-200/80 rounded-2xl border border-zinc-200/90 bg-white/95 px-1.5 py-3 shadow-xl backdrop-blur-md dark:divide-white/10 dark:border-white/15 dark:bg-[#0E1219]/95 sm:w-auto sm:px-3">
+                  {personalInfo.stats.map((stat, idx) => {
+                    const Icon = STAT_ICONS[idx % STAT_ICONS.length];
+                    return (
+                      <div key={stat.label} className="flex flex-col items-center px-2 text-center sm:px-3">
+                        <Icon className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
+                        <p className="mt-1.5 font-heading text-sm font-extrabold text-zinc-900 dark:text-white sm:text-base xl:text-lg">
+                          {stat.value}
+                        </p>
+                        <p className="text-[10px] leading-tight text-zinc-500 dark:text-zinc-400">
+                          {stat.label}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

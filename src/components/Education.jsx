@@ -8,9 +8,9 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="border-b border-zinc-200/80 bg-zinc-50/70 py-20 dark:border-white/10 dark:bg-[#08080A] sm:py-24"
+      className="border-b border-zinc-200/80 bg-zinc-50/70 py-20 dark:border-white/10 dark:bg-[#07090E] sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Education"
           title="Academic &amp; Technical Foundation"
@@ -27,7 +27,7 @@ export default function Education() {
             >
               <SpotlightCard className="h-full p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#6C63FF]/20 bg-[#6C63FF]/10 text-[#6C63FF]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F97316]/25 bg-[#F97316]/10 text-[#F97316]">
                     <GraduationCap className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <span className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-semibold text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
@@ -35,10 +35,10 @@ export default function Education() {
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-lg font-bold text-zinc-900 dark:text-[#F4F4F5]">
+                <h3 className="mt-4 text-lg font-bold text-zinc-900 dark:text-white">
                   {edu.degree}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#6C63FF]">
+                <p className="mt-1 text-sm font-medium text-[#F97316]">
                   {edu.institution}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">

@@ -5,8 +5,9 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
-import Experience from './components/Experience';
+import Services from './components/Services';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -23,7 +24,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-hidden bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <div className="min-h-screen overflow-x-hidden bg-[#FAFAFA] text-zinc-900 dark:bg-[#07090E] dark:text-[#F4F4F5]">
         <Navbar
           theme={theme}
           toggleTheme={toggleTheme}
@@ -33,8 +34,9 @@ export default function App() {
           <Hero />
           <About />
           <Skills />
-          <Experience />
+          <Services />
           <Projects />
+          <Experience />
           <Education />
           <Contact />
         </main>
